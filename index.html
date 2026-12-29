@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172554">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://www.gstatic.com; font-src 'self' data:;">
+  <title>Test Ninja by Subhash Gupta</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./test-ninja-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="./test-ninja-logo.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="splash-active">
+
+<div id="appSplash" role="dialog" aria-label="Test Ninja Loading">
+  <div class="splash-inner">
+    <div id="splashLogoBox" class="splash-logo"></div>
+    <button type="button" class="skip-btn" id="skipSplashBtn">Continue →</button>
+  </div>
+</div>
+
+<div id="liveAlertToast" class="live-toast hidden" role="status" aria-live="polite">
+  <div class="live-toast-head">
+    <strong id="toastTitle">🔔 New Test Live!</strong>
+    <button type="button" class="ghost sm-btn toast-close" id="toastCloseBtn">✕</button>
+  </div>
+  <p id="toastBody"></p>
+  <div class="row-gap">
+    <button type="button" class="accent sm-btn" id="toastActionBtn">Start Test Now →</button>
+    <button type="button" class="ghost sm-btn toast-close" id="toastViewNoticesBtn">All Notices</button>
+  </div>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <div class="mark" id="brandMark"></div>
+    <div>
+      <h1 id="brandTitle">Test Ninja by Subhash Gupta</h1>
+      <small id="topGreeting">Good Morning, Student 👋</small>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="ghost fs-btn" data-fs="-1">A-</button>
+    <button type="button" class="ghost fs-btn" data-fs="1">A+</button>
+    <span id="activeTrackBadge" class="pill gold">Competitive</span>
+    <span id="cloudBadge" class="pill">Offline</span>
+    <button type="button" class="accent hidden" id="installAppBtn">📲 Install</button>
+    <button type="button" class="ghost" id="accountBtn">Register</button>
+    <button type="button" class="accent hidden" id="logoutBtn">Logout</button>
+    <button type="button" class="notice-top-btn" id="topNoticeBtn" title="Notices">🔔 <span id="notifBadge" class="badge-cnt hidden">0</span></button>
+  </div>
+</header>
+
+<div class="container">
+  <div id="countdownBar" class="countdown-bar">
+    <div class="cd-title" id="cdLabel">⏳ Mega Live Test Starts In:</div>
+    <div class="cd-timer" id="cdTimerBoxes"></div>
+  </div>
+
+  <main>
+    <section id="view-home">
+      <div class="hero">
+        <div>
+          <div class="greet-row">
+            <span class="greet-badge" id="heroGreetText">Good Morning, Student 🌅</span>
+            <span class="greet-badge" id="liveClockPill">--:--</span>
+            <span class="greet-badge" id="heroTrackPill">🏆 Competitive</span>
+          </div>
+          <h2>Welcome to <span id="heroName">TEST NINJA</span></h2>
+          <p id="heroSubTag">Learn • Practice • Succeed</p>
+        </div>
+        <button type="button" class="accent" id="heroStartTestBtn">Start Mock Tests →</button>
+      </div>
+      <div id="guestRegisterBanner" class="notice">
+        <strong>📢 Student Account Register करें:</strong> अपनी पढ़ाई के अनुसार <b>Academic</b> या <b>Competitive</b> चुनें।
+        <button type="button" class="primary sm-btn" id="bannerRegBtn">Register Now</button>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="coin-wrap"><div class="coin-badge">★</div><div><div class="muted">Gold Coin Wallet</div><div class="stat" id="coinStat">0</div><small class="muted" id="coinModeHint">Cap 50/day</small></div></div></div>
+        <div class="card"><div class="ico">📝</div><div class="muted">Tests Attempted</div><div class="stat" id="testsCompletedStat">0</div><small class="muted" id="trackTestsHint">Track Ready</small></div>
+        <div class="card"><div class="ico">📈</div><div class="muted">Average Accuracy</div><div class="stat" id="avgAccuracyStat">--</div><small class="muted">Submitted attempts</small></div>
+      </div>
+      <div class="section-head">
+        <h2>Your Folders (<span id="homeFolderTrackLabel">Competitive</span>)</h2>
+        <button type="button" class="ghost sm-btn" id="quickCustomizeFoldersBtn">⚙️ Customize Folders</button>
+      </div>
+      <div class="grid" id="moduleCards"></div>
+    </section>
+
+    <section id="view-tests" class="hidden">
+      <div class="section-head"><h2>Mock Tests (<span id="testsTrackTitle">Competitive</span>)</h2><span class="pill gold" id="testCountPill">0 Tests</span></div>
+      <div id="testLobby"><div class="test-folder-grid" id="testFolderTiles"></div><div class="grid" id="testCatalog"></div></div>
+      <div id="cbtEngine" class="hidden">
+        <div class="cbt-layout">
+          <div class="panel">
+            <div class="cbt-topbar">
+              <div><strong id="cbtTestTitle">Mock Test</strong> · <span id="cbtQNumber">Q1</span> <span class="pill" id="cbtTopic">Topic</span></div>
+              <div class="cbt-tools">
+                <select id="cbtLang" class="lang-sel"><option value="both">EN + HI (Both)</option><option value="en">English Only</option><option value="hi">हिन्दी Only</option></select>
+                <button type="button" class="ghost fs-btn" data-fs="-1">A-</button><button type="button" class="ghost fs-btn" data-fs="1">A+</button>
+                <div class="timer-badge">⏱ <span id="cbtTimer">05:00</span></div>
+              </div>
+            </div>
+            <div class="q-title" id="cbtQuestionText"></div>
+            <div class="opt-list" id="cbtOptions"></div>
+            <div class="cbt-actions">
+              <div class="row-gap"><button type="button" class="ghost" id="prevQBtn">← Prev</button><button type="button" class="ghost" id="clearRespBtn">Clear</button><button type="button" class="accent" id="markReviewBtn">Mark &amp; Next</button></div>
+              <button type="button" class="primary" id="saveNextBtn">Save &amp; Next →</button>
+            </div>
+          </div>
+          <div class="panel">
+            <strong>Question Palette</strong>
+            <div class="palette-grid" id="cbtPalette"></div>
+            <div class="legend"><span><i class="dot dot-ans"></i>Answered</span><span><i class="dot dot-na"></i>Not Answered</span><span><i class="dot dot-mrk"></i>Marked</span><span><i class="dot dot-am"></i>Ans &amp; Marked</span></div>
+            <button type="button" class="danger-btn full-btn mt-14" id="submitTestBtn">Submit Test</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-learning" class="hidden">
+      <div class="section-head"><h2>Notes &amp; Learning (<span id="learnTrackTitle">Competitive</span>)</h2><span class="pill">PDF &amp; Videos</span></div>
+      <div class="tabs" id="learnTabs"></div><div class="grid" id="learningGrid"></div>
+    </section>
+
+    <section id="view-results" class="hidden">
+      <div class="section-head"><h2>Results &amp; Analytics</h2><div class="row-gap"><button type="button" class="primary sm-btn hidden" id="downloadResultHtmlBtn">📥 Download Result (HTML)</button><button type="button" class="ghost sm-btn hidden" id="clearResultsBtn">Clear History</button></div></div>
+      <div id="resultsContent" class="panel"><p class="muted">अभी कोई टेस्ट सबमिट नहीं हुआ है।</p></div>
+    </section>
+
+    <section id="view-wallet" class="hidden">
+      <div class="section-head"><h2>Gold Coin Wallet</h2><button type="button" class="accent" id="dailyClaimBtn">Claim Daily +5 Coins</button></div>
+      <div class="panel">
+        <div class="coin-wrap"><div class="coin-badge coin-lg">★</div><div><div class="muted">Rewards Balance</div><div class="stat" id="walletStat">0 Coins</div><p class="muted">Daily: +5 · Score 50–79%: +1 · 80–89%: +2 · 90–100%: +3 · Max: 50/day.</p></div></div>
+        <h3>Recent Coin Activity</h3><div id="walletLedger"><p class="muted">No activity yet.</p></div>
+      </div>
+    </section>
+
+    <section id="view-batches" class="hidden"><div class="section-head"><h2>Batches (<span id="batchTrackTitle">Competitive</span>)</h2></div><div class="grid" id="batchesGrid"></div></section>
+
+    <section id="view-notifications" class="hidden">
+      <div class="section-head"><h2>Announcements &amp; Test Alerts</h2><div class="row-gap"><button type="button" class="accent sm-btn" id="enableAlertsBtn">🔔 Enable Device Alerts</button><button type="button" class="ghost sm-btn" id="markReadBtn">Mark All Read</button></div></div>
+      <div id="notificationsList"></div>
+    </section>
+
+    <section id="view-admin" class="hidden">
+      <div class="section-head"><h2>Admin Studio</h2><span class="pill">Live Sync &amp; Control</span></div>
+      <div id="adminGate" class="panel"><h3>🔐 Admin Studio</h3><p class="muted">Firebase Connect होने पर केवल Admin UID से खुलेगा। Offline में सीधे खुलेगा।</p><button type="button" class="accent" id="adminLoginBtn">Open Admin Studio</button></div>
+      <div id="adminStudio" class="hidden">
+        <div class="tabs" id="adminTabs">
+          <button type="button" class="tab-btn active admin-tab-btn" data-atab="folders">📁 Folders</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-atab="theme">🎨 Theme &amp; Countdown</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-atab="tests">📝 Tests</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-atab="content">📚 Notes / Batches</button>
+          <button type="button" class="tab-btn admin-tab-btn" data-atab="firebase">☁️ Firebase</button>
+        </div>
+
+        <div id="atab-folders">
+          <div class="panel mb-14">
+            <div class="sec-bar"><h3>🏠 Dashboard Folders</h3><button type="button" class="ghost sm-btn" id="resetDashFoldersBtn">Reset Defaults</button></div>
+            <div class="form-grid">
+              <div class="field"><label for="dfIcon">Icon / Emoji</label><input id="dfIcon" maxlength="8" placeholder="📘"></div>
+              <div class="field"><label for="dfTitle">Folder Name</label><input id="dfTitle" maxlength="40" placeholder="SSC PYQ Set"></div>
+              <div class="field"><label for="dfDesc">Subtitle</label><input id="dfDesc" maxlength="80" placeholder="Previous year papers"></div>
+              <div class="field"><label for="dfColor">Folder Color</label><input id="dfColor" type="color" value="#2563eb"></div>
+              <div class="field"><label for="dfTrack">Track</label><select id="dfTrack"><option value="Competitive">🏆 Competitive Only</option><option value="Academic">🎓 Academic Only</option><option value="Both">🌐 Both</option></select></div>
+              <div class="field"><label for="dfTarget">Open Section</label><select id="dfTarget"><option value="tests">Mock Tests</option><option value="learning">Notes</option><option value="batches">Batch</option><option value="results">Results</option><option value="wallet">Wallet</option><option value="notifications">Notices</option></select></div>
+            </div>
+            <div class="row-gap mt-12"><button type="button" class="primary" id="dfSaveBtn">+ Add Dashboard Folder</button><button type="button" class="ghost hidden" id="dfCancelBtn">Cancel Edit</button></div>
+            <div id="dfMsg" class="notice hidden"></div><div id="dfList" class="mt-12"></div>
+          </div>
+          <div class="grid admin-3-grid">
+            <div class="panel"><h3>🏆 Competitive Test Folders</h3><div class="input-row mb-10"><input id="tfCompName" placeholder="SSC, RRB"><input id="tfCompColor" type="color" value="#2563eb" class="color-chip"><button type="button" class="primary sm-btn" id="tfCompAddBtn">+ Add</button></div><div id="tfCompList"></div></div>
+            <div class="panel"><h3>🎓 Academic Test Folders</h3><div class="input-row mb-10"><input id="tfAcadName" placeholder="Class 10, 12"><input id="tfAcadColor" type="color" value="#059669" class="color-chip"><button type="button" class="primary sm-btn" id="tfAcadAddBtn">+ Add</button></div><div id="tfAcadList"></div></div>
+            <div class="panel"><h3>📚 Notes Folders</h3><div class="input-row mb-10"><input id="lfName" placeholder="PDF, Video"><button type="button" class="primary sm-btn" id="lfAddBtn">+ Add</button></div><div id="lfList"></div></div>
+          </div>
+        </div>
+
+        <div id="atab-theme" class="panel hidden">
+          <h3>🎨 Brand, Header &amp; Footer Colors</h3>
+          <div class="form-grid">
+            <div class="field"><label for="cfgName">App Name</label><input id="cfgName" maxlength="32"></div>
+            <div class="field"><label for="cfgTagline">Tagline</label><input id="cfgTagline" maxlength="90"></div>
+            <div class="field"><label for="cfgHeaderStart">Header Start</label><input id="cfgHeaderStart" type="color"></div>
+            <div class="field"><label for="cfgHeaderEnd">Header End</label><input id="cfgHeaderEnd" type="color"></div>
+            <div class="field"><label for="cfgHeaderText">Header Text</label><input id="cfgHeaderText" type="color"></div>
+            <div class="field"><label for="cfgFooterBg">Footer &amp; Bottom Bar Bg</label><input id="cfgFooterBg" type="color"></div>
+            <div class="field"><label for="cfgFooterText">Footer &amp; Bottom Bar Text</label><input id="cfgFooterText" type="color"></div>
+            <div class="field"><label for="cfgPrimary">App Primary</label><input id="cfgPrimary" type="color"></div>
+            <div class="field"><label for="cfgSecondary">App Secondary</label><input id="cfgSecondary" type="color"></div>
+            <div class="field"><label for="cfgAccent">Accent</label><input id="cfgAccent" type="color"></div>
+            <div class="field"><label for="cfgBg">Page Background</label><input id="cfgBg" type="color"></div>
+            <div class="field"><label for="cfgSurface">Card Surface</label><input id="cfgSurface" type="color"></div>
+            <div class="field"><label for="cfgText">Body Text</label><input id="cfgText" type="color"></div>
+          </div>
+          <div class="swatches" id="palette">
+            <button type="button" class="swatch sw-1 selected" data-primary="#172554" data-secondary="#0b1536" data-accent="#facc15"></button>
+            <button type="button" class="swatch sw-2" data-primary="#075985" data-secondary="#0369a1" data-accent="#38bdf8"></button>
+            <button type="button" class="swatch sw-3" data-primary="#3b0764" data-secondary="#581c87" data-accent="#c084fc"></button>
+            <button type="button" class="swatch sw-4" data-primary="#064e3b" data-secondary="#065f46" data-accent="#34d399"></button>
+          </div>
+          <div class="preview"><div class="logo" id="previewLogo"></div><div><b id="previewName">Test Ninja by Subhash Gupta</b><div id="previewTagline" class="preview-sub">Learn • Practice • Succeed</div></div></div>
+          <div class="form-grid"><div class="field"><label for="logoFile">Change Logo (Max 1MB)</label><input id="logoFile" type="file" accept="image/png,image/jpeg,image/webp"></div><div class="field"><label for="logoText">Fallback Text</label><input id="logoText" maxlength="8"></div></div>
+          <div class="row-gap mt-12"><button type="button" class="primary" id="previewBtn">Preview</button><button type="button" class="accent" id="saveThemeBtn">Save Colors</button><button type="button" class="ghost" id="useOfficialLogoBtn">Official Logo</button><button type="button" class="ghost" id="resetThemeBtn">Reset</button></div>
+          <div id="themeMessage" class="notice hidden"></div>
+          <hr class="sep">
+          <h3>⏳ Top Countdown Banner</h3>
+          <div class="form-grid"><div class="field"><label for="cdTitleInput">Countdown Message</label><input id="cdTitleInput" maxlength="80"></div><div class="field"><label for="cdTargetInput">Target Date &amp; Time</label><input id="cdTargetInput" type="datetime-local"></div><div class="field"><label for="cdEnabledSelect">Show on Top?</label><select id="cdEnabledSelect"><option value="1">Yes (Show)</option><option value="0">No (Hide)</option></select></div></div>
+          <button type="button" class="primary mt-10" id="saveCountdownBtn">Save Countdown</button><div id="cdMsg" class="notice hidden"></div>
+        </div>
+
+        <div id="atab-tests" class="panel hidden">
+          <h3>📥 Create &amp; Publish Mock Test</h3>
+          <div class="form-grid">
+            <div class="field"><label for="newTestTitle">Test Title</label><input id="newTestTitle" placeholder="SSC CGL Set 2"></div>
+            <div class="field"><label for="newTestTrack">Track</label><select id="newTestTrack"><option value="Competitive">🏆 Competitive</option><option value="Academic">🎓 Academic</option></select></div>
+            <div class="field"><label for="newTestCat">Test Folder</label><select id="newTestCat"></select></div>
+            <div class="field"><label for="newTestMins">Duration (Mins)</label><input id="newTestMins" type="number" min="1" max="180" value="10"></div>
+            <div class="field span-full"><label for="newTestFile">Upload CSV / JSON</label><input id="newTestFile" type="file" accept=".csv,.json,text/csv,application/json"></div>
+          </div>
+          <div class="field mt-10"><label for="bulkText">Paste CSV or Bilingual JSON</label><textarea id="bulkText" rows="4"></textarea></div>
+          <label class="chk-row"><input type="checkbox" id="autoNotifyTestChk" checked>🔔 Test अपलोड होते ही Students को Alert भेजें</label>
+          <div class="row-gap mt-10"><button type="button" class="primary" id="publishTestBtn">Publish Test</button><button type="button" class="ghost" id="downloadSampleCsvBtn">Sample CSV</button></div>
+          <div id="bulkMsg" class="notice hidden"></div><h4 class="mt-14">All Tests</h4><div id="adminTestsList"></div>
+        </div>
+
+        <div id="atab-content" class="panel hidden">
+          <h3>📚 Notes &amp; Videos</h3>
+          <div class="form-grid"><div class="field"><label for="resTitle">Title</label><input id="resTitle"></div><div class="field"><label for="resTrack">Track</label><select id="resTrack"><option value="Competitive">🏆 Competitive</option><option value="Academic">🎓 Academic</option></select></div><div class="field"><label for="resType">Folder</label><select id="resType"></select></div><div class="field"><label for="resCoins">Coin Cost</label><input id="resCoins" type="number" min="0" max="500" value="0"></div><div class="field span-full"><label for="resUrl">HTTPS URL</label><input id="resUrl" placeholder="https://..."></div></div>
+          <button type="button" class="primary mt-10" id="addResBtn">+ Add Note / Video</button><div id="adminLearnList" class="mt-10"></div>
+          <hr class="sep">
+          <h3>🎓 Batches</h3>
+          <div class="form-grid"><div class="field"><label for="batchName">Batch Name</label><input id="batchName"></div><div class="field"><label for="batchTrack">Track</label><select id="batchTrack"><option value="Competitive">🏆 Competitive</option><option value="Academic">🎓 Academic</option></select></div><div class="field span-full"><label for="batchDesc">Description</label><input id="batchDesc"></div></div>
+          <button type="button" class="primary mt-10" id="addBatchBtn">+ Add Batch</button><div id="adminBatchList" class="mt-10"></div>
+          <hr class="sep">
+          <h3>🔔 Manual Announcement</h3>
+          <div class="form-grid"><div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle"></div><div class="field"><label for="noticeBody">Message</label><input id="noticeBody"></div></div>
+          <button type="button" class="accent mt-10" id="postNoticeBtn">+ Post Notice</button><div id="contentMsg" class="notice hidden"></div><div id="adminNoticeList" class="mt-10"></div>
+        </div>
+
+        <div id="atab-firebase" class="panel hidden">
+          <h3>☁️ Firebase Connection</h3>
+          <div class="form-grid"><div class="field"><label for="fbApiKey">API Key</label><input id="fbApiKey" autocomplete="off"></div><div class="field"><label for="fbAuthDomain">Auth Domain</label><input id="fbAuthDomain"></div><div class="field"><label for="fbDatabaseURL">Database URL</label><input id="fbDatabaseURL"></div><div class="field"><label for="fbProjectId">Project ID</label><input id="fbProjectId"></div><div class="field"><label for="fbStorageBucket">Storage Bucket</label><input id="fbStorageBucket"></div><div class="field"><label for="fbAppId">App ID</label><input id="fbAppId"></div></div>
+          <div class="row-gap mt-12"><button type="button" class="primary" id="connectFirebaseBtn">Connect &amp; Save</button><button type="button" class="ghost" id="clearFirebaseBtn">Clear</button></div>
+          <div id="firebaseMessage" class="notice hidden"></div>
+          <h3 class="mt-14">🛡️ Firebase Rules</h3>
+          <pre class="codebox" id="rulesBox">{"rules":{"admins":{"$uid":{".read":"auth!=null&&auth.uid==$uid",".write":false}},"users":{"$uid":{".read":"auth!=null&&auth.uid==$uid",".write":"auth!=null&&auth.uid==$uid"}},"appConfig":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"countdown":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"folders":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"tests":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"learning":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"batches":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"notifications":{".read":true,".write":"auth!=null&&root.child('admins/'+auth.uid).val()===true"},"results":{"$uid":{".read":"auth!=null&&auth.uid==$uid",".write":"auth!=null&&auth.uid==$uid"}},"wallets":{"$uid":{".read":"auth!=null&&auth.uid==$uid",".write":"auth!=null&&auth.uid==$uid"}}}}</pre>
+          <button type="button" class="ghost" id="copyRulesBtn">Copy Rules</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer" id="footerText">Test Ninja by Subhash Gupta · Learn • Practice • Succeed</footer>
+
+<nav class="bottom-nav" aria-label="Bottom Navigation">
+  <div class="bottom-nav-inner" id="nav">
+    <button type="button" class="active" data-view="home"><span class="b-ico">🏠</span><span>Home</span></button>
+    <button type="button" data-view="tests"><span class="b-ico">📝</span><span>Test</span></button>
+    <button type="button" data-view="batches"><span class="b-ico">🎓</span><span>Batch</span></button>
+    <button type="button" data-view="learning"><span class="b-ico">📚</span><span>Notes</span></button>
+    <button type="button" data-view="results"><span class="b-ico">📊</span><span>Results</span></button>
+    <button type="button" data-view="wallet"><span class="b-ico">🪙</span><span>Wallet</span></button>
+    <button type="button" data-view="admin"><span class="b-ico">🛠️</span><span>Admin</span></button>
+  </div>
+</nav>
+
+<div id="loginModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Student Registration &amp; Login</h3><button type="button" class="ghost sm-btn" id="closeLoginBtn">✕</button></div>
+    <div class="tabs mb-12"><button type="button" class="tab-btn active" id="tabRegMode">New Student Register</button><button type="button" class="tab-btn" id="tabSignMode">Existing Login</button></div>
+    <form id="authForm" class="field">
+      <div id="regFields" class="field">
+        <div class="field"><label for="regName">Student Name</label><input id="regName" maxlength="32" placeholder="e.g. Rahul Verma"></div>
+        <div class="field"><label>अपना Exam Category चुनें (केवल एक):</label><div class="track-grid" id="trackPicker"><button type="button" class="track-opt active" data-track="Competitive"><strong>🏆 Competitive</strong><small>SSC, RRB, Banking</small></button><button type="button" class="track-opt" data-track="Academic"><strong>🎓 Academic</strong><small>Class 9–12 &amp; Boards</small></button></div></div>
+      </div>
+      <div class="field"><label for="authEmail">Email Address</label><input id="authEmail" type="email" required autocomplete="email" placeholder="student@example.com"></div>
+      <div class="field"><label for="authPassword">Password</label><div class="input-row"><input id="authPassword" type="password" required minlength="6" placeholder="Min 6 chars"><button type="button" class="ghost sm-btn" id="togglePwdBtn">Show</button></div></div>
+      <div id="loginError" class="notice danger hidden"></div>
+      <button type="submit" class="primary" id="authSubmitBtn">Register &amp; Enter App</button>
+    </form>
+  </div>
+</div>
+
+<div id="submitConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><h3>Submit Mock Test?</h3></div>
+    <p id="submitSummaryText" class="muted"></p>
+    <div class="modal-end-btns"><button type="button" class="ghost" id="cancelSubmitBtn">Back to Test</button><button type="button" class="danger-btn" id="confirmSubmitBtn">Yes, Submit</button></div>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
